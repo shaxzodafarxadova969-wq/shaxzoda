@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Git Olami — Git va GitHub’ni o‘yinlar bilan o‘rgan</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d1117;--cd:rgba(255,255,255,.045);--bd:#30363d;--tx:#e6edf3;--mu:#8b949e;--g:#3fb950;--b:#58a6ff;--p:#bc8cff;--y:#f2cc60;--r:#f85149;--m:'JetBrains Mono','Fira Code',ui-monospace,monospace;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:radial-gradient(700px 320px at 90% -5%,rgba(188,140,255,.16),transparent),radial-gradient(700px 320px at 0 0,rgba(63,185,80,.12),transparent),var(--bg);color:var(--tx);font:16px/1.65 Inter,system-ui,sans-serif}
+.w{max-width:940px;margin:auto;padding:14px}
+code,pre{font-family:var(--m)}code{font-size:.88em;background:rgba(110,118,129,.28);padding:1px 6px;border-radius:5px}
+pre{background:#010409;border:1px solid var(--bd);border-radius:10px;padding:10px 14px;color:var(--g);font-size:13px;overflow-x:auto;margin:10px 0}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:6px 0 12px}
+.logo{font:800 20px var(--m)}.logo b{color:var(--g)}
+.hud{display:flex;gap:14px;align-items:center;font-size:13px;color:var(--mu);flex-wrap:wrap}.hud b{color:var(--tx)}
+.xb{display:inline-block;width:110px;height:7px;border-radius:9px;background:#21262d;overflow:hidden;vertical-align:middle;margin-right:6px}.xb u{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--p));transition:width .5s}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px}
+.tb{font:600 14px Inter,sans-serif;color:var(--mu);background:none;border:1px solid var(--bd);border-radius:999px;padding:8px 18px;cursor:pointer;white-space:nowrap}
+.tb.on{color:#04170a;background:var(--g);border-color:var(--g)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:14px;margin-bottom:10px;backdrop-filter:blur(8px)}
+.pad{padding:18px}.hero{padding:6px 2px 16px}.hero h1{font-size:28px;line-height:1.2;margin:0 0 8px;letter-spacing:-.6px}
+.mu{color:var(--mu)}.big{font-size:19px;font-weight:600}
+summary{cursor:pointer;padding:14px 16px;font-weight:600;display:flex;gap:12px;align-items:center;list-style:none}summary::-webkit-details-marker{display:none}
+.n{flex:none;width:30px;height:30px;border-radius:9px;border:1px solid var(--bd);display:grid;place-items:center;font:600 13px var(--m);color:var(--b)}.n.ok{background:var(--g);border-color:var(--g);color:#04170a}
+.bd{padding:0 18px 16px;max-width:70ch}
+.zn{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.zn div{flex:1;min-width:130px;border:1px dashed var(--bd);border-radius:10px;padding:8px 10px;font-size:14px}.zn b{display:block;color:var(--y);font-size:13px}
+.opt,.btn,.chip{font:inherit;font-size:15px;color:var(--tx);background:rgba(255,255,255,.06);border:1px solid var(--bd);border-radius:10px;padding:9px 14px;cursor:pointer;transition:border-color .15s}
+.opt:hover,.btn:hover,.chip:hover{border-color:var(--b)}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}.opt.ok{border-color:var(--g);background:rgba(63,185,80,.15)}.opt.no{border-color:var(--r);background:rgba(248,81,73,.12)}
+.btn{margin:8px 6px 0 0}.btn.pr{background:var(--g);color:#04170a;border-color:var(--g);font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.chip{font-family:var(--m);font-size:13px}.chip.on{border-color:var(--g);color:var(--g)}
+.sr{width:100%;font:inherit;color:var(--tx);background:#010409;border:1px solid var(--bd);border-radius:10px;padding:11px 14px;margin-bottom:12px}.sr.mono{font-family:var(--m);font-size:14px}
+.tm{padding:14px 18px}.tm h3{margin:0 0 4px;color:var(--p);font-size:17px}.tm p{margin:4px 0}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:12px}
+.gm{text-align:left;color:var(--tx);font:inherit;padding:14px 16px;cursor:pointer;margin:0;display:flex;flex-direction:column;gap:2px}.gm:hover{border-color:var(--p)}.gm span{font-size:13px;color:var(--mu)}
+.gm i{font:600 11px var(--m);color:var(--y);font-style:normal}
+.tbar{height:7px;background:#21262d;border-radius:9px;overflow:hidden;margin-bottom:10px}.tbar u{display:block;height:100%;background:var(--y);transition:width 1s linear}
+.cf{background:#010409;border:1px solid var(--bd);border-radius:10px;padding:10px 14px;font:13px/1.7 var(--m);overflow-x:auto}
+.cf .h{color:var(--b)}.cf .t{color:var(--p)}.cf .k{color:var(--mu)}
+.cmd{font:13px var(--m);color:var(--g);min-height:22px}
+.gs{overflow-x:auto;background:#010409;border:1px solid var(--bd);border-radius:10px}
+.pop{animation:pop .5s cubic-bezier(.2,1.5,.4,1);transform-box:fill-box;transform-origin:center}@keyframes pop{from{opacity:0;transform:scale(.2)}}
+.pt{font:600 11px var(--m)}select{font:inherit;font-size:14px;color:var(--tx);background:#010409;border:1px solid var(--bd);border-radius:10px;padding:8px}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translate(-50%,14px);background:#0f2a17;border:1px solid var(--g);color:#aff5bd;padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;z-index:9;max-width:92vw}.toast.on{opacity:1;transform:translate(-50%,0)}
+.kb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.kb button{font:600 17px Inter,sans-serif;color:#fff;border:0;border-radius:12px;padding:24px 14px;cursor:pointer;text-align:left;transition:opacity .2s,transform .1s}.kb button:active{transform:scale(.98)}.kb button.dm{opacity:.3}.kb button.ok{outline:4px solid #fff}.kb span{opacity:.8;margin-right:6px}
+.kq{font-size:22px;font-weight:800;text-align:center;margin:12px 0;line-height:1.35}.chip.no{border-color:var(--r);color:var(--r)}
+.trm{background:#010409;border:1px solid var(--bd);border-radius:12px;overflow:hidden}.trm .o{height:320px;overflow:auto;padding:12px 14px;font:13px/1.6 var(--m);white-space:pre-wrap;word-break:break-word}.trm .pl{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--bd);font:13px var(--m)}.trm .pl span{color:var(--g);white-space:nowrap}.trm input{flex:1;background:none;border:0;color:var(--tx);font:inherit;outline:0;min-width:0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="top"><div class="logo"><b>git</b>.olami</div><div class="hud"><b id="lv"></b><span><span class="xb"><u id="xb"></u></span><b id="xp">0</b> XP</span><span>Streak: <b id="st">1</b> kun</span></div></div>
+  <nav class="tabs"><button class="tb" data-t="dars">Darslar</button><button class="tb" data-t="lug">Atamalar lug‘ati</button><button class="tb" data-t="quiz">Quiz</button><button class="tb" data-t="arena">O‘yinlar va testlar</button><button class="tb" data-t="term">Terminal</button><button class="tb" data-t="sand">Sandbox</button></nav>
+  <main id="v"></main>
+</div>
+<div class="toast" id="ts"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LS='gitolami.v2';let P={xp:0,d:{},st:1,last:''};
+try{Object.assign(P,JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){}
+const sv=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}};
+(function(){const t=new Date().toISOString().slice(0,10);if(P.last!==t){const d=P.last?Math.round((new Date(t)-new Date(P.last))/864e5):0;P.st=d===1?P.st+1:1;P.last=t;sv()}})();
+const LV=[['Junior',0],['Middle',150],['Senior Git Architect',400]];
+function hud(){let k=0;LV.forEach((l,i)=>{if(P.xp>=l[1])k=i});const n=LV[k+1];$('#lv').textContent=LV[k][0];$('#xp').textContent=P.xp;$('#st').textContent=P.st;$('#xb').style.width=(n?(P.xp-LV[k][1])/(n[1]-LV[k][1])*100:100)+'%'}
+function toast(t){const e=$('#ts');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2400)}
+function once(k,n){if(P.d[k])return;P.d[k]=1;P.xp+=n;sv();hud();toast('+'+n+' XP')}
+function btn(el,t,f,c){const b=document.createElement('button');b.className='btn '+(c||'');b.textContent=t;b.onclick=f;el.appendChild(b)}
+const shuf=a=>a.slice().sort(()=>Math.random()-.5);
+
+/* ---------- Ma’lumotlar ---------- */
+const LES=[
+{t:'Git nima va nega u kerak?',b:'<p>O‘yinda boss oldidan save qilasan-a? Git — kodingning save tizimi. Har safar “save” qilsang (bu <b>commit</b>), loyihaning o‘sha paytdagi surati saqlanadi. Xato qilsang, istalgan save’ga qaytasan.</p><p><code>final_v2_REAL_final</code> degan papkalar bilan jamoada ishlab bo‘lmaydi: kim nimani o‘zgartirgani noma’lum. Git har o‘zgarishni muallifi va sababi bilan yozib boradi.</p><p><b>Git</b> — kompyuteringdagi dastur. <b>GitHub</b> — Git loyihalari turadigan sayt (kodlar uchun YouTube desa bo‘ladi).</p>',c:'git --version',q:{q:'Git va GitHub farqi nima?',o:['Git — dastur, GitHub — loyihalar turadigan sayt','Ikkalasi bir xil narsa','GitHub — Git’ning eski versiyasi'],a:0,e:'Git kompyuteringda ishlaydi, GitHub esa internetda.'}},
+{t:'Repozitoriy va git init',b:'<p><b>Repozitoriy (repo)</b> — loyiha papkang va ichidagi yashirin <code>.git</code> xotirasi. Butun tarix shu yerda saqlanadi.</p><p>Misol: o‘yin yaratyapsan. <code>mening-oyinim</code> papkasida <code>git init</code> yozasan va Git shu papkani kuzata boshlaydi. <code>git status</code> esa “hozir nima holat?” deb so‘raydi.</p>',c:'git init\ngit status',q:{q:'.git papkasida nima saqlanadi?',o:['Loyihaning butun tarixi','Faqat rasmlar','Parollar'],a:0,e:'Aynan shu papka o‘chsa, tarix ham yo‘qoladi.'}},
+{t:'Uch zona: add va commit',b:'<p>Fayl commitgacha uch joydan o‘tadi:</p><div class="zn"><div><b>Working Directory</b>kod yozadigan stoling</div><div><b>Staging Area</b>commitga tayyorlangan savat (<code>git add</code>)</div><div><b>Repository</b>arxiv (<code>git commit</code>)</div></div><p>Nega savat kerak? Bir commitga faqat bir-biriga bog‘liq o‘zgarishlarni yig‘ish uchun: login tuzatishi bitta commit, rang o‘zgarishi boshqasi.</p>',c:'git add .\ngit commit -m "Login sahifasi qo‘shildi"',q:{q:'git add dan keyin fayl qayerda turadi?',o:['Staging Area’da (savatda)','GitHub’da','O‘chib ketadi'],a:0,e:'add — savatga solish, commit — savatni arxivga muhrlash.'}},
+{t:'Tarixni o‘qish: log va diff',b:'<p><code>git log --oneline</code> — barcha save’lar ro‘yxati: kim, qachon, nima qilgan. <code>git diff</code> — hali commit qilmagan o‘zgarishlaringni ko‘rsatadi: qizil qator o‘chgan, yashil qator qo‘shilgan.</p><p>Bug chiqsa, “qaysi commit buzdi?” degan savolga javobni shu yerdan topasan.</p>',c:'git log --oneline\ngit diff',q:{q:'Commit qilinmagan o‘zgarishni qaysi buyruq ko‘rsatadi?',o:['git diff','git clone','git push'],a:0,e:'diff — farq. Qizil va yashil qatorlar farqni ko‘rsatadi.'}},
+{t:'Xatoni qaytarish: reset va revert',b:'<p><b>reset</b> — vaqtni orqaga buradi: commitlar tarixdan yo‘qoladi (<code>--hard</code> fayllarni ham qaytaradi). Faqat o‘zingda, hali yubormagan ishda xavfsiz.</p><p><b>revert</b> — eski commitni bekor qiluvchi <i>yangi</i> commit qo‘shadi. Tarix saqlanadi, shuning uchun jamoada aynan shu kerak. Sandbox’da “Orqaga” tugmasi bilan reset’ni ko‘r.</p>',c:'git reset --soft HEAD~1\ngit revert HEAD',q:{q:'GitHub’ga yuborilgan xato commitni qaytarishning to‘g‘ri yo‘li?',o:['git revert','git reset --hard va majburan push','Repoни o‘chirib, qaytadan boshlash'],a:0,e:'revert tarixni buzmaydi, jamoadoshlar chalkashmaydi.'}},
+{t:'Branch va merge',b:'<p>Branch — loyihaning parallel olami. <code>main</code> ga tegmay, yangi funksiyani alohida shoxda yozasan, tayyor bo‘lgach <code>merge</code> qilasan. Sandbox’da o‘zing sinab ko‘r.</p><p>Ikki kishi bitta qatorni turlicha o‘zgartirsa, <b>merge conflict</b> chiqadi: Git markerlar qo‘yadi, qaysi versiya qolishini sen hal qilasan. “O‘yinlar” bo‘limida mashq qil.</p>',c:'git switch -c login\ngit switch main\ngit merge login',q:{q:'git switch -c login nima qiladi?',o:['login branchini ochib, unga o‘tadi','login faylini o‘chiradi','login’ni GitHub’ga yuboradi'],a:0,e:'-c — create, ya’ni yarat va o‘t.'}},
+{t:'GitHub: clone, push, pull',b:'<p><b>Remote</b> — internetdagi repo nusxasi (odatda nomi <code>origin</code>). <code>clone</code> — nusxani kompyuteringga olish, <code>push</code> — save’laringni yuborish, <code>pull</code> — jamoadoshlar yozganini olish.</p><p>Odat: ishni boshlashdan oldin <code>git pull</code>, tugatgach <code>git push</code>.</p>',c:'git clone &lt;url&gt;\ngit pull\ngit push origin main',q:{q:'Jamoadoshingning yangi commitlarini olish uchun nima qilasan?',o:['git pull','git push','git init'],a:0,e:'pull — olish, push — yuborish.'}},
+{t:'Jamoa ishi: Fork, PR va .gitignore',b:'<p><b>Fork</b> — begona loyihaning o‘zingdagi nusxasi. O‘zgartirib, <b>Pull Request (PR)</b> ochasan: “mana tuzatish, ko‘rib chiqing”. Jamoa <b>code review</b> qiladi, keyin merge qilinadi. <b>Issue</b> — bug yoki g‘oya yoziladigan vazifa kartasi.</p><p><code>.gitignore</code> — Git ko‘rmasligi kerak fayllar ro‘yxati. Parol turadigan <code>.env</code> shu yerda bo‘lishi shart.</p>',c:'# .gitignore ichida\n.env\nnode_modules/',q:{q:'.env faylni nega .gitignore ga yozamiz?',o:['Parollar GitHub’ga chiqib ketmasligi uchun','Fayl tezroq ochilishi uchun','Git shuni talab qilgani uchun'],a:0,e:'GitHub’ga chiqqan parol tarixda qoladi, shuning uchun avvaldan himoyala.'}},
+{t:'Git’ni sozlash: sen kimsan?',b:'<p>Har commitga muallif nomi yoziladi. Git buni bilishi uchun bir marta tanishtirasan. Bu pasportga ism yozishga o‘xshaydi: keyin hamma commitlar senga tegishli bo‘ladi.</p><p><code>--global</code> degani “shu kompyuterdagi hamma loyiha uchun”. Email GitHub’dagi pochta bilan bir xil bo‘lsa, commitlar profilingga bog‘lanadi va faollik grafigi (yashil kvadratchalar) to‘lib boradi.</p><p>Tekshirish uchun <code>git config --list</code> yoz: hamma sozlamalar chiqadi.</p>',c:'git config --global user.name "Ali Valiyev"\ngit config --global user.email "ali@mail.com"\ngit config --list',q:{q:'git config --global nimani bildiradi?',o:['Sozlama shu kompyuterdagi barcha loyihalar uchun','Sozlama faqat GitHub’da','Sozlama bitta commit uchun'],a:0,e:'--global — hamma loyihaga tegishli.'}},
+{t:'SSH va HTTPS: GitHub’ga ulanish',b:'<p>GitHub’ga ulanishning ikki yo‘li bor:</p><div class="zn"><div><b>HTTPS</b>havola <code>https://...</code> ko‘rinishida. Kirish uchun token (maxsus parol) kerak. Boshlovchiga oson.</div><div><b>SSH</b>havola <code>git@github.com:...</code>. Kompyuterda kalit juftligi yaratiladi: ochiq kalitni GitHub’ga qo‘shasan, yopiq kalit sendagina qoladi. Keyin parol so‘ramaydi.</div></div><p>O‘xshatish: HTTPS — har safar kartani ko‘rsatib kirish, SSH — seni tanib ochiladigan eshik. Yopiq kalitni hech kimga bermaysan!</p><p>Ulash buyrug‘i: <code>git remote add origin &lt;url&gt;</code>. <code>git remote -v</code> qaysi manzillarga ulanganingni ko‘rsatadi.</p>',c:'git remote add origin git@github.com:ali/space-game.git\ngit remote -v\ngit push -u origin main',q:{q:'SSH’da qaysi kalitni hech kimga ko‘rsatmaysan?',o:['Yopiq (private) kalitni','Ochiq (public) kalitni','Ikkalasini ham ko‘rsatish mumkin'],a:0,e:'Ochiq kalit — qulf, yopiq kalit — uning yagona kaliti.'}},
+{t:'fetch va pull: farqi nimada?',b:'<p><code>git fetch</code> — GitHub’da nima o‘zgarganini <i>faqat ko‘rib olish</i>. Fayllaring tegilmaydi. YouTube’dagi “yangi video bor” bildirishnomasiga o‘xshaydi.</p><p><code>git pull</code> — fetch va merge birga: yangiliklarni olib, darrov o‘z branch’ingga qo‘shadi. Bildirishnomani ochib, videoni ham ko‘rib yuborish.</p><p>Qachon fetch? Avval “jamoa nima qildi?” ko‘rmoqchi bo‘lsang, keyin merge’ni o‘zing hal qilasan. Pull tez va qulay, lekin konflikt chiqishi mumkin.</p>',c:'git fetch\ngit log origin/main --oneline\ngit merge origin/main\n# yoki bitta buyruq bilan:\ngit pull',q:{q:'Fayllaringga tegmasdan faqat yangiliklarni ko‘rish buyrug‘i qaysi?',o:['git fetch','git pull','git merge'],a:0,e:'fetch faqat ko‘rsatadi, pull esa qo‘shib ham qo‘yadi.'}},
+{t:'README.md va Markdown',b:'<p><b>README.md</b> — repo’ning birinchi sahifasi. Loyiha nima, qanday ishga tushadi, kim yozgan: hammasi shu yerda. README yomon bo‘lsa, hech kim loyihangga qaramaydi.</p><p><b>Markdown</b> — oddiy belgilar bilan matnni bezash tili. <code>#</code> katta sarlavha, <code>##</code> kichigi, <code>**matn**</code> qalin, <code>-</code> ro‘yxat bandi, <code>[matn](havola)</code> havola. Kodni teskari tirnoq (`) bilan o‘rab yoziladi.</p><p>Pastdagi namunani README.md ga yozib, GitHub’ga push qil: chiroyli sahifa chiqadi.</p>',c:'# Space Game\nKosmosda uchadigan o‘yin.\n\n## Ishga tushirish\n1. Repo’ni clone qil\n2. index.html ni och\n\n**Muallif:** Ali',q:{q:'README.md’da “# Salom” nima beradi?',o:['Katta sarlavha','Qalin matn','Ro‘yxat bandi'],a:0,e:'Bitta # — eng katta sarlavha.'}},
+{t:'stash va tag',b:'<p><b>stash</b> — yarim tugagan ishni vaqtincha tortmaga yashirish. Funksiya yozyapsan, shu payt shoshilinch bug chiqdi. Commit qilging kelmaydi (ish tugamagan), branch almashtirib ham bo‘lmaydi. <code>git stash</code> bilan hammasini tortmaga solasan, bug’ni tuzatasan, keyin <code>git stash pop</code> bilan qaytarib olasan.</p><p><b>tag</b> — commitga yopishtiriladigan yorliq, odatda reliz versiyasi: <code>v1.0</code>. Branch oldinga siljiydi, tag esa joyida qoladi. O‘yining 1.0 versiyasini chiqarding: tag qo‘ysang, istalgan payt aynan shu holatga qaytasan.</p>',c:'git stash\ngit switch main\n# bug tuzatildi...\ngit switch feature\ngit stash pop\n\ngit tag v1.0\ngit push origin v1.0',q:{q:'git stash pop nima qiladi?',o:['Tortmadagi o‘zgarishlarni qaytarib oladi','Barcha commitlarni o‘chiradi','Yangi tag yaratadi'],a:0,e:'stash — yashirish, pop — qaytarib olish.'}},
+{t:'GitHub Pages: saytingni internetga chiqar',b:'<p>GitHub bepul sayt xosting ham beradi: <b>GitHub Pages</b>. HTML, CSS va JS’dan iborat saytingni repoga yuklaysan, bir-ikki daqiqada <code>ali.github.io/sayting</code> degan havola ishlaydi. Portfolio, o‘yin yoki tashrif varaqasi uchun ideal.</p><p><b>Qadamlar:</b> 1) repo yarat va <code>index.html</code> ni push qil. 2) Repo’da <i>Settings → Pages</i> ga kir. 3) Branch sifatida <code>main</code> ni tanlab saqla. 4) Berilgan havolani do‘stlaringga yubor.</p><p>Har safar <code>git push</code> qilsang, sayt o‘zi yangilanadi. Mana sening birinchi “deploy”ing!</p>',c:'git add index.html\ngit commit -m "Sayt tayyor"\ngit push origin main',q:{q:'GitHub Pages nima uchun kerak?',o:['Statik saytni bepul internetga chiqarish','Kodni tezlashtirish','Commitlarni o‘chirish'],a:0,e:'Push qilasan, sayt onlayn bo‘ladi.'}}
+];
+const GL=[
+['Git','Kompyuteringda ishlaydigan, kod tarixini saqlovchi dastur.','Butun loyiha uchun Ctrl+Z.','git --version'],
+['GitHub','Git loyihalari internetda saqlanadigan va jamoa ishlaydigan sayt.','Kodlar uchun YouTube: yuklaysan, boshqalar ko‘radi.',''],
+['Repository (repo)','Loyiha papkasi va uning butun tarixi.','Hujjatlar papkasi va har o‘zgarish daftari.','git init'],
+['Commit','Loyihaning ma’lum paytdagi saqlangan surati.','O‘yindagi save point.','git commit -m "xabar"'],
+['Working Directory','Fayllarni tahrirlaydigan ish papkang.','Ish stoling.',''],
+['Staging Area','Keyingi commitga kiradigan o‘zgarishlar savati.','Rasmga tushishdan oldin saf tortgan odamlar.','git add .'],
+['Branch','Asosiy kodga tegmay ishlash uchun parallel shox.','Do‘st bilan nusxada tajriba qilish, yoqmasa tashlab yuborish.','git switch -c yangi'],
+['HEAD','Hozir qaysi commit yoki branch’da turganingni ko‘rsatuvchi belgi.','Xaritadagi “Siz shu yerdasiz”.','git log --oneline'],
+['Merge','Bir branch’dagi ishni boshqasiga qo‘shish.','Ikki do‘sting yozgan hikoya qismlarini bittaga yig‘ish.','git merge login'],
+['Merge Conflict','Ikki tomon bir joyni turlicha o‘zgartirgani uchun Git tanlay olmagan holat.','Ikki kishi bir jumlani turlicha tahrirlasa.','<<<<<<< HEAD'],
+['Remote / origin','Internetdagi repo nusxasi. “origin” — uning odatiy nomi.','Bulutdagi zaxira papka.','git remote -v'],
+['Push','Local commitlarni remote’ga yuborish.','Telefondagi rasmlarni bulutga yuklash.','git push origin main'],
+['Pull','Remote’dagi yangiliklarni olib, o‘zingga qo‘shish.','Guruh chatdagi yangi xabarlarni yuklab olish.','git pull'],
+['Clone','Remote reponing to‘liq nusxasini kompyuteringga olish.','Do‘sting o‘yinini tarixi bilan ko‘chirib olish.','git clone &lt;url&gt;'],
+['Fork','Begona reponing o‘zingdagi mustaqil nusxasi.','Retseptni ko‘chirib, o‘z variantingni yozish.',''],
+['Pull Request (PR)','“O‘zgarishlarimni asosiy kodga qo‘shing” degan so‘rov.','O‘qituvchiga tekshirish uchun uy ishi topshirish.',''],
+['Issue','Repodagi bug yoki g‘oya kartasi.','Jamoaning “nima qilish kerak” taxtasi.',''],
+['.gitignore','Git kuzatmasligi kerak fayllar ro‘yxati.','Sumkaga solinmaydigan narsalar ro‘yxati.','.env'],
+['Reset va Revert','reset — tarixni orqaga buradi, revert — teskari yangi commit qo‘shadi.','reset — vaqt mashinasi, revert — kechirim xati.','git revert HEAD']
+];
+const SP=[['Bo‘sh repozitoriy yarat',['git init']],['Hamma o‘zgarishni staging’ga ol',['git add .','git add -a']],['“fix” xabari bilan commit qil',['git commit -m "fix"']],['Fayllar qaysi zonada ekanini ko‘r',['git status']],['Tarixni bir qatorli ko‘rsat',['git log --oneline']],['“dark” branch och va unga o‘t',['git switch -c dark','git checkout -b dark']],['main branchga qayt',['git switch main','git checkout main']],['Oxirgi commitni bekor qil, o‘zgarishlar qolsin',['git reset --soft head~1']],['main’ni GitHub’ga yubor',['git push origin main','git push']]];
+const OR=[['GitHub’dagi loyihani olib, yangi feature qo‘shib, yubor',['git clone <url>','git switch -c feature','git add .','git commit -m "feature"','git push origin feature']],['Yangi loyihani Git’ga olib, birinchi commitni qil',['git init','git add .','git commit -m "start"']],['Jamoaga yuborilgan xato commitni xavfsiz qaytar',['git log --oneline','git revert HEAD','git push']]];
+const CF=[['Jamoa qarori: tugma yozuvi o‘zbekcha bo‘lsin.','<button>Kirish</button>','<button>Login</button>',0,'HEAD — sening versiyang. Jamoa qarori o‘zbekcha edi, demak seniki qoladi.'],['Ikkalasi ham kerak: biri sarlavha, ikkinchisi footer qo‘shgan.','<h1>Salom</h1>','<footer>2026</footer>',2,'Ikkala o‘zgarish ham foydali, shuning uchun ikkalasini qoldirasan.'],['Vali narxni yangilagan, sening versiyang eskirgan.','price = 100','price = 120',1,'Yangi narx ikkinchi tomonda, uni qoldirasan.']];
+const Z={a:[{q:'Git’da save point vazifasini nima bajaradi?',o:['commit','clone','fork'],a:0,e:'Commit — loyihaning shu paytdagi surati.'},{q:'git add nima qiladi?',o:['Faylni internetga yuboradi','Faylni staging’ga (savatga) soladi','Faylni o‘chiradi'],a:1,e:'Savatga solinganlar keyingi commitga kiradi.'},{q:'git status’da yashil fayl nimani bildiradi?',o:['Commitga tayyor, staging’da','Faylda xato bor','GitHub’da turibdi'],a:0,e:'Yashil — staging’da, qizil — hali savatga solinmagan.'}],
+b:[{q:'main’ga tegmay yangi funksiya yozish uchun nima ochasan?',o:['Yangi branch','Yangi repo','Yangi fork'],a:0,e:'Branch — xavfsiz tajriba maydoni.'},{q:'Ikki kishi bir qatorni turlicha o‘zgartirsa nima chiqadi?',o:['Merge conflict','Fast-forward','Detached HEAD'],a:0,e:'Git tanlay olmaydi, sen hal qilasan.'},{q:'git merge dan keyin conflict markerlari faylda qolib ketsa?',o:['Ularni qo‘lda o‘chirib, qayta commit qilish kerak','Hech narsa bo‘lmaydi','Git o‘zi tozalaydi'],a:0,e:'Markerlar kodga kirib qolsa, sayt buziladi.'}],
+p:[{q:'git reset --hard HEAD~1 dan keyin oxirgi commit...',o:['Tarixdan yo‘qoladi, fayllar ham qaytadi','Yangi commit bo‘lib qoladi','Faqat GitHub’da qoladi'],a:0,e:'--hard — eng xavfli rejim.'},{q:'git revert HEAD tarixga nima qo‘shadi?',o:['Teskari ishlovchi yangi commit','Hech narsa, commitni o‘chiradi','Yangi branch'],a:0,e:'Tarix saqlanadi, shuning uchun jamoada xavfsiz.'},{q:'main: A–B–C, feature: B dan D. Main’da git merge feature qilsang?',o:['Ikki otali yangi merge commit paydo bo‘ladi','Fast-forward bo‘ladi','Hech narsa o‘zgarmaydi'],a:0,e:'Main C ga ketgan, feature D ga, shuning uchun fast-forward bo‘lmaydi.'}],
+s:[{q:'.env fayldagi parollar GitHub’ga chiqib ketdi. Birinchi qadam?',o:['Parollarni darhol almashtirish','Repo nomini o‘zgartirish','Hech narsa qilmaslik'],a:0,e:'Tarixda qolgani uchun parol “yonib” bo‘lgan. Avval almashtir, keyin .gitignore ga qo‘sh.'},{q:'Jamoadoshing main’ga to‘g‘ridan-to‘g‘ri push qilib saytni buzdi. To‘g‘ri jarayon?',o:['Branch, Pull Request va review','Hech kim push qilmasin','main’ni o‘chirish'],a:0,e:'PR — buzilishdan oldingi oxirgi himoya.'},{q:'node_modules papkasi repoda 500 MB joy egalladi. Yechim?',o:['.gitignore ga qo‘shish','Hammasini commit qilish','Fork qilish'],a:0,e:'Bunday papka commit qilinmaydi, u qayta o‘rnatiladi.'}]};
+
+/* ---------- Umumiy test mexanizmi ---------- */
+function quiz(el,qs,key){let i=0,sc=0;(function go(){
+  if(i>=qs.length){el.innerHTML='<p class="big">Natija: '+sc+'/'+qs.length+'</p>';if(qs.length>1)once(key+'all',20);btn(el,'Qayta urinish',()=>quiz(el,qs,key));return}
+  const q=qs[i];el.innerHTML='<p><b>'+q.q+'</b></p>'+q.o.map((o,k)=>'<button class="opt">'+o+'</button>').join('')+'<p class="mu ex"></p>';
+  const bs=el.querySelectorAll('.opt');let dn=0;
+  bs.forEach((b,k)=>b.onclick=()=>{if(dn)return;dn=1;const ok=k===q.a;bs[q.a].classList.add('ok');if(!ok)b.classList.add('no');else{sc++;once(key+i,10)}
+    el.querySelector('.ex').textContent=(ok?'To‘g‘ri! ':'Deyarli. ')+q.e;if(qs.length>1)btn(el,'Keyingisi',()=>{i++;go()},'pr')})})()}
+
+/* ---------- Bo‘limlar ---------- */
+function vDars(){const dn=LES.filter((l,i)=>P.d['L'+i+'0']).length;
+  $('#v').innerHTML='<div class="hero"><h1>Git va GitHub: kodingning save tugmasi</h1><p class="mu">Qisqa darslar, oddiy misollar, o‘yinlar. Har dars 3 daqiqa. Tugatilgan: '+dn+'/'+LES.length+'</p></div>'+
+  LES.map((l,i)=>'<details class="card"><summary><span class="n'+(P.d['L'+i+'0']?' ok':'')+'">'+(i+1)+'</span>'+l.t+'</summary><div class="bd">'+l.b+'<pre>'+l.c+'</pre><div class="lq"></div></div></details>').join('');
+  $$('.lq').forEach((e,i)=>quiz(e,[LES[i].q],'L'+i))}
+function vLug(){$('#v').innerHTML='<div class="hero"><h1>Atamalar lug‘ati</h1><p class="mu">Har atama: oddiy tushuncha, hayotiy misol va kerak bo‘lsa buyruq.</p></div><input id="sr" class="sr" placeholder="Qidir: commit, branch, PR..."><div id="gl"></div>';
+  const r=()=>{const q=$('#sr').value.toLowerCase();$('#gl').innerHTML=GL.filter(g=>(g[0]+g[1]+g[2]).toLowerCase().includes(q)).map(g=>'<div class="card tm"><h3>'+g[0]+'</h3><p>'+g[1]+'</p><p class="mu">Misol: '+g[2]+'</p>'+(g[3]?'<code>'+g[3]+'</code>':'')+'</div>').join('')||'<p class="mu">Topilmadi. Boshqa so‘z bilan qidir.</p>'};$('#sr').oninput=r;r()}
+
+const norm=s=>s.toLowerCase().replace(/[“”‘’']/g,'"').replace(/\s+/g,' ').trim();
+function sprint(el){let i=0,sc=0,t=60;const it=shuf(SP);
+  el.innerHTML='<div class="tbar"><u id="tu" style="width:100%"></u></div><p class="mu" id="sc"></p><p class="big" id="sq"></p><input id="si" class="sr mono" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Buyruqni yoz va Enter bos">';
+  const inp=$('#si'),fin=()=>{clearInterval(iv);el.innerHTML='<p class="big">Natija: '+sc+'/'+it.length+'</p><p class="mu">Har yangi to‘g‘ri javob uchun +5 XP.</p>';btn(el,'Qayta o‘ynash',()=>sprint(el),'pr')};
+  const nx=()=>{if(i>=it.length)return fin();$('#sq').textContent=it[i][0];$('#sc').textContent='Ball: '+sc+'  |  '+t+' soniya';inp.value=''};
+  const iv=setInterval(()=>{if(!document.body.contains(inp))return clearInterval(iv);t--;$('#tu').style.width=t/60*100+'%';if(t<=0)fin();else $('#sc').textContent='Ball: '+sc+'  |  '+t+' soniya'},1000);
+  inp.onkeydown=e=>{if(e.key!=='Enter')return;if(it[i][1].includes(norm(inp.value))){sc++;once('sp'+i+it[i][0],5)}else toast('To‘g‘ri javob: '+it[i][1][0]);i++;nx()};nx();inp.focus()}
+function order(el){const o=OR[Math.random()*OR.length|0],pool=shuf(o[1]);let a=[];
+  (function r(){el.innerHTML='<p class="big">'+esc(o[0])+'</p><div class="row">'+(a.map((x,k)=>'<button class="chip on" data-a="'+k+'">'+(k+1)+'. '+esc(pool[x])+'</button>').join('')||'<span class="mu">Buyruqlarni bosib, to‘g‘ri ketma-ketlikda ter</span>')+'</div><div class="row">'+pool.map((x,k)=>a.includes(k)?'':'<button class="chip" data-p="'+k+'">'+esc(x)+'</button>').join('')+'</div><p class="mu" id="om"></p>';
+    $$('[data-p]').forEach(b=>b.onclick=()=>{a.push(+b.dataset.p);r()});$$('[data-a]').forEach(b=>b.onclick=()=>{a.splice(+b.dataset.a,1);r()});
+    if(a.length===pool.length)btn(el,'Tekshir',()=>{const ok=a.map(k=>pool[k]).join('|')===o[1].join('|');if(ok){once('or'+o[0],15);$('#om').textContent='To‘g‘ri tartib!'}else{$('#om').textContent='Tartib noto‘g‘ri. Yana urinib ko‘r: bosib olib tashla.'}btn(el,'Boshqa vazifa',()=>order(el))},'pr')})()}
+function conflict(el){let i=0;(function r(){if(i>=CF.length){el.innerHTML='<p class="big">Hamma konfliktlar hal qilindi!</p>';btn(el,'Qayta',()=>conflict(el),'pr');return}
+  const c=CF[i];el.innerHTML='<p class="big">'+c[0]+'</p><div class="cf"><div class="k">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</div><div class="h">'+esc(c[1])+'</div><div class="k">=======</div><div class="t">'+esc(c[2])+'</div><div class="k">&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature</div></div>'+['HEAD versiyasini qoldir','Ikkinchi versiyani qoldir','Ikkalasini ham qoldir'].map(x=>'<button class="opt">'+x+'</button>').join('')+'<p class="mu ex"></p>';
+  const bs=el.querySelectorAll('.opt');let dn=0;bs.forEach((b,k)=>b.onclick=()=>{if(dn)return;dn=1;bs[c[3]].classList.add('ok');const ok=k===c[3];if(ok)once('cf'+i,10);else b.classList.add('no');el.querySelector('.ex').textContent=(ok?'To‘g‘ri! ':'Yo‘q. ')+c[4];btn(el,'Keyingisi',()=>{i++;r()},'pr')})})()}
+const AR=[['Terminal Sprint','60 soniyada buyruqlarni yoz','O‘yin',sprint],['Buyruqlar Konstruktori','Buyruqlarni to‘g‘ri tartibga sol','O‘yin',order],['Konflikt Qutqaruvchi','Merge conflict’ni hal qil','O‘yin',conflict],['Yetishmagan buyruq','Skriptdan tushib qolgan buyruqni top','O‘yin',missing],['Git asoslari','3 savol','Test zonasi',e=>quiz(e,Z.a,'za')],['Branch va Merge','3 savol','Test zonasi',e=>quiz(e,Z.b,'zb')],['Nima sodir bo‘ladi?','Bashorat qil','Test zonasi',e=>quiz(e,Z.p,'zp')],['GitHub Sherlock','Xavfsizlik va jamoa ishi','Test zonasi',e=>quiz(e,Z.s,'zs')]];
+function vArena(){$('#v').innerHTML='<div class="hero"><h1>O‘yinlar va test zonalari</h1><p class="mu">Bilganingni mustahkamla va XP yig‘.</p></div><div class="gr">'+AR.map((a,i)=>'<button class="card gm" data-i="'+i+'"><i>'+a[2]+'</i><b>'+a[0]+'</b><span>'+a[1]+'</span></button>').join('')+'</div><div id="ar" class="card pad mu">O‘yin yoki testni tanla.</div>';
+  $$('.gm').forEach(b=>b.onclick=()=>{const a=AR[b.dataset.i],e=$('#ar');e.className='card pad';a[3](e);e.scrollIntoView({behavior:'smooth',block:'nearest'})})}
+
+/* ---------- Sandbox: jonli graf ---------- */
+const NM=['feature','login','dark-mode','fix-bug'];let G=null,seen=new Set();
+const gnew=()=>{seen=new Set();G={c:{c1:{p:[],l:0,n:1}},b:{main:'c1'},h:'main',ln:{main:0},k:1,m:'Boshlang‘ich holat: main’da 1 ta commit bor.'}};
+const ganc=id=>{const s=new Set(),st=[id];while(st.length){const x=st.pop();if(s.has(x))continue;s.add(x);st.push(...G.c[x].p)}return s};
+const LC=['#3fb950','#58a6ff','#bc8cff','#f2cc60','#f85149'];
+function gact(a,v){const cur=G.b[G.h];
+  if(a==='commit'){const id='c'+(++G.k);G.c[id]={p:[cur],l:G.ln[G.h],n:G.k};G.b[G.h]=id;G.m='git add . && git commit -m "yangi o‘zgarish"'}
+  else if(a==='branch'){const n=NM.find(x=>!(x in G.b));if(!n){G.m='Branch’lar yetarli, boshidan boshla.';return}G.b[n]=cur;G.ln[n]=Object.keys(G.ln).length;G.h=n;G.m='git switch -c '+n}
+  else if(a==='switch'){G.h=v;G.m='git switch '+v}
+  else if(a==='merge'){const t=G.b[v];if(ganc(cur).has(t))G.m='Already up to date: '+v+' allaqachon ichida.';else if(ganc(t).has(cur)){G.b[G.h]=t;G.m='git merge '+v+'  (fast-forward: yangi commit yaratilmadi)'}else{const id='c'+(++G.k);G.c[id]={p:[cur,t],l:G.ln[G.h],n:G.k};G.b[G.h]=id;G.m='git merge '+v+'  (ikki otali merge commit)'}}
+  else if(a==='back'){const p=G.c[cur].p[0];if(!p){G.m='Orqaga qaytadigan commit yo‘q.';return}G.b[G.h]=p;G.m='git reset --hard HEAD~1  (commit tarixdan yo‘qoldi!)'}}
+function gsvg(){const s=new Set();Object.values(G.b).forEach(i=>ganc(i).forEach(x=>s.add(x)));const ids=[...s].sort((a,b)=>G.c[a].n-G.c[b].n),X={};ids.forEach((i,k)=>X[i]=36+k*60);
+  const Y=i=>70+G.c[i].l*50,L=Object.keys(G.ln).length,W=Math.max(320,60+ids.length*60),H=90+L*50,tg={};
+  Object.keys(G.b).forEach(b=>{(tg[G.b[b]]=tg[G.b[b]]||[]).push(b)});
+  let o='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">';
+  ids.forEach(i=>G.c[i].p.forEach(p=>{if(p in X)o+='<path d="M'+X[i]+' '+Y(i)+' C'+(X[i]-30)+' '+Y(i)+' '+(X[p]+30)+' '+Y(p)+' '+X[p]+' '+Y(p)+'" fill="none" stroke="'+LC[G.c[i].l%5]+'" stroke-width="2.5" opacity=".85"/>'}));
+  ids.forEach(i=>{const c=LC[G.c[i].l%5],h=G.b[G.h]===i;o+='<g class="'+(seen.has(i)?'':'pop')+'"><circle cx="'+X[i]+'" cy="'+Y(i)+'" r="'+(h?11:8)+'" fill="'+(h?c:'#010409')+'" stroke="'+c+'" stroke-width="3"/></g>';
+    (tg[i]||[]).forEach((b,k)=>{const cur=b===G.h,t=(cur?'HEAD → ':'')+b,w=t.length*7+16,y=Y(i)-38-k*22;o+='<g class="pop"><rect x="'+(X[i]-w/2)+'" y="'+y+'" width="'+w+'" height="18" rx="9" fill="'+(cur?'#3fb950':'#1f6feb')+'"/><text class="pt" x="'+X[i]+'" y="'+(y+13)+'" text-anchor="middle" fill="'+(cur?'#04170a':'#fff')+'">'+esc(t)+'</text></g>'})});
+  ids.forEach(i=>seen.add(i));return o+'</svg>'}
+function vSand(){if(!G)gnew();const br=Object.keys(G.b);
+  $('#v').innerHTML='<div class="hero"><h1>Sandbox: Git’ni o‘z ko‘zing bilan ko‘r</h1><p class="mu">Tugmani bos: graf o‘zgaradi, tagida esa shu amalning haqiqiy Git buyrug‘i chiqadi. Hech narsani buzib qo‘yolmaysan.</p></div><div class="card pad"><div class="row"><button class="btn pr" data-a="commit">Commit</button><button class="btn" data-a="branch">Yangi branch</button><button class="btn" data-a="back">Orqaga (reset --hard)</button><button class="btn" data-a="new">Boshidan</button></div><div class="row"><select id="ws">'+br.map(b=>'<option>'+b+'</option>').join('')+'</select><button class="btn" data-a="switch">Shunga o‘t</button><select id="wm">'+br.map(b=>'<option>'+b+'</option>').join('')+'</select><button class="btn" data-a="merge">Hozirgisiga merge qil</button></div><div class="cmd">$ '+esc(G.m)+'</div><div class="gs" id="gs">'+gsvg()+'</div></div>';
+  $('#ws').value=G.h;const gs=$('#gs');gs.scrollLeft=gs.scrollWidth;
+  $$('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a==='new')gnew();else if(a==='switch')gact(a,$('#ws').value);else if(a==='merge')gact(a,$('#wm').value);else gact(a);
+    if(a==='merge'&&!/Already/.test(G.m)&&!/null/.test(G.m))once('sbm',10);if(a==='branch')once('sbb',5);if(a==='commit')once('sbc',5);vSand()})}
+
+/* ---------- Kahoot uslubidagi Quiz ---------- */
+const QB=[
+['m','Git’ni kim yaratgan?',['Linus Torvalds','Bill Gates','Mark Zuckerberg','Elon Musk'],0,'Linux yadrosi muallifi 2005-yilda yaratgan.'],
+['m','Commit nima?',['Loyihaning saqlangan surati','Internetdagi sayt','Branch nomi','Xato turi'],0,'Commit — o‘yindagi save point kabi.'],
+['m','Fayllarni staging’ga (savatga) solish buyrug‘i?',['git add','git push','git init','git log'],0,''],
+['m','Repodagi yashirin tarix papkasi qanday nomlanadi?',['.git','.hub','.log','.repo'],0,'Butun tarix shu yerda.'],
+['m','Yangi branch ochib, unga o‘tish buyrug‘i?',['git switch -c nom','git branch -d nom','git merge nom','git clone nom'],0,''],
+['m','Tarixni bir qatorli ko‘rsatish?',['git log --oneline','git diff','git status','git stash'],0,''],
+['m','Internetdagi reponing kompyuterga to‘liq nusxasini olish?',['git clone','git push','git init','git tag'],0,''],
+['m','Remote’ning odatiy nomi qanday?',['origin','master-key','remote1','cloud'],0,''],
+['m','Saqlanmagan ishni vaqtincha tortmaga yashirish?',['git stash','git hide','git reset','git tag'],0,''],
+['m','Reliz versiyasini (v1.0) belgilash?',['git tag','git stash','git fetch','git rm'],0,''],
+['m','git pull nimalardan iborat?',['fetch + merge','push + commit','clone + init','add + commit'],0,''],
+['m','README.md fayli qaysi tilda yoziladi?',['Markdown','Python','C++','SQL'],0,''],
+['m','Begona loyihaning o‘zingdagi nusxasi nima deyiladi?',['Fork','Stash','Tag','Merge'],0,''],
+['m','Parollar turadigan .env qayerga yozilishi kerak?',['.gitignore','README.md','LICENSE','package.json'],0,'Shunda Git uni kuzatmaydi.'],
+['m','SSH’da GitHub’ga qaysi kalit qo‘shiladi?',['Ochiq (public) kalit','Yopiq (private) kalit','Email paroli','Token'],0,''],
+['t','Git va GitHub — bir xil narsa.',false,'Git — dastur, GitHub — internetdagi sayt.'],
+['t','Git internet bo‘lmasa ham ishlaydi.',true,'Tarix kompyuteringdagi .git papkada turadi.'],
+['t','git add faylni GitHub’ga yuboradi.',false,'add faqat staging’ga soladi, yuborish push bilan.'],
+['t','Commit xabari nima va nega o‘zgargani haqida bo‘lishi kerak.',true,'Yaxshi xabar — kelajakdagi senga xat.'],
+['t','git reset --hard tarixni va fayllarni orqaga qaytaradi.',true,'Shuning uchun u xavfli.'],
+['t','git revert tarixdan commitni o‘chirib yuboradi.',false,'revert teskari yangi commit qo‘shadi.'],
+['t','Merge conflict chiqsa, Git buzilgan bo‘ladi.',false,'Bu oddiy hodisa: qaysi versiya qolishini sen hal qilasan.'],
+['t','Jamoada main’ga to‘g‘ridan-to‘g‘ri push qilish xavfsiz odat.',false,'Branch va Pull Request xavfsizroq.'],
+['t','git fetch fayllaringni o‘zgartirmaydi.',true,'U faqat yangiliklarni olib keladi.'],
+['t','Parol GitHub’ga chiqib ketsa, faylni o‘chirsang yetarli.',false,'Tarixda qoladi: parolni darhol almashtir.'],
+['t','Pull Request — o‘zgarishlarni asosiy kodga qo‘shishni so‘rash.',true,'Jamoa ko‘rib chiqadi va merge qiladi.'],
+['t','HEAD — hozir qayerda turganingni ko‘rsatadi.',true,'Xaritadagi “siz shu yerdasiz” belgisi.'],
+['t','git stash o‘zgarishlarni butunlay o‘chirib tashlaydi.',false,'stash pop bilan qaytarib olinadi.'],
+['t','Har commitda muallifning ismi yoziladi.',true,'Shuning uchun git config bilan ism kiritiladi.']
+];
+const KC=['#e21b3c','#1368ce','#d89e00','#26890c'],KS=['▲','◆','●','■'];
+let QS={n:10,t:20,m:'all'};
+function addxp(n){P.xp+=n;sv();hud();toast('+'+n+' XP')}
+function vQuiz(){const g=(l,k,v)=>'<p class="mu">'+l+'</p><div class="row">'+v.map(x=>'<button class="chip'+(QS[k]===x[0]?' on':'')+'" data-k="'+k+'" data-v="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>';
+  $('#v').innerHTML='<div class="hero"><h1>Quiz: Kahoot uslubida</h1><p class="mu">Savollar har safar tasodifiy chiqadi. Tez va to‘g‘ri javob ko‘proq ball beradi, ketma-ket to‘g‘ri javoblar esa bonus. Istagancha qayta o‘yna.</p></div><div class="card pad">'+g('Savollar soni','n',[[5,'5'],[10,'10'],[15,'15'],[20,'20']])+g('Har savolga vaqt','t',[[10,'10 soniya'],[20,'20 soniya'],[30,'30 soniya']])+g('Savol turi','m',[['all','Aralash'],['m','Test (4 variant)'],['t','To‘g‘ri / Noto‘g‘ri']])+'<button class="btn pr" id="go">Boshlash</button></div>';
+  $$('[data-k]').forEach(b=>b.onclick=()=>{QS[b.dataset.k]=isNaN(b.dataset.v)?b.dataset.v:+b.dataset.v;vQuiz()});$('#go').onclick=qplay}
+function qplay(){const pool=shuf(QB.filter(q=>QS.m==='all'||q[0]===QS.m)),n=Math.min(QS.n,pool.length),L=pool.slice(0,n);let i=0,sc=0,ok=0,st=0,bad=[],tm;
+  const fin=()=>{clearInterval(tm);addxp(ok*3);$('#v').innerHTML='<div class="card pad"><p class="big">Ball: '+sc+'</p><p>To‘g‘ri javoblar: '+ok+'/'+n+' ('+Math.round(ok/n*100)+'%)</p>'+(bad.length?'<h3>Xatolar tahlili</h3>'+bad.map(b=>'<p><b>'+esc(b[0])+'</b><br><span class="mu">'+esc(b[1])+'</span></p>').join(''):'<p>Xatosiz o‘tding, zo‘r!</p>')+'</div>';const d=$('#v .card');btn(d,'Qayta o‘ynash',qplay,'pr');btn(d,'Sozlamalar',vQuiz)};
+  (function nx(){if(i>=n)return fin();const q=L[i];let opts,ans,ex;
+    if(q[0]==='t'){opts=['To‘g‘ri','Noto‘g‘ri'];ans=q[2]?0:1;ex=q[3]}else{const o=shuf(q[2].map((x,k)=>[x,k===q[3]]));opts=o.map(x=>x[0]);ans=o.findIndex(x=>x[1]);ex=q[4]}
+    const t0=Date.now();let left=QS.t,done=0;
+    $('#v').innerHTML='<div class="card pad"><div class="row mu" style="justify-content:space-between"><span>Savol '+(i+1)+'/'+n+'</span><span>Ball: '+sc+'</span><span>Seriya: '+st+'</span></div><div class="tbar"><u id="qb" style="width:100%;transition:none"></u></div><div class="kq">'+esc(q[1])+'</div><div class="kb">'+opts.map((x,k)=>'<button style="background:'+KC[k]+'"><span>'+KS[k]+'</span>'+esc(x)+'</button>').join('')+'</div><div id="fb"></div></div>';
+    const bs=$$('.kb button'),bar=$('#qb');
+    const pick=k=>{if(done)return;done=1;clearInterval(tm);const good=k===ans;bs.forEach((b,j)=>{if(j!==ans&&j!==k)b.classList.add('dm');if(j===ans)b.classList.add('ok')});let fb;
+      if(good){ok++;st++;const p=Math.round(500+500*Math.max(0,left)/QS.t)+(st>2?st*50:0);sc+=p;fb='<p style="color:var(--g)"><b>To‘g‘ri! +'+p+' ball</b></p>'}
+      else{st=0;bad.push([q[1],'To‘g‘ri javob: '+opts[ans]+'. '+ex]);fb='<p style="color:var(--r)"><b>'+(k<0?'Vaqt tugadi.':'Noto‘g‘ri.')+'</b></p>'}
+      $('#fb').innerHTML=fb+'<p class="mu">'+esc(ex)+'</p>';btn($('#fb'),i+1>=n?'Natijani ko‘r':'Keyingisi',()=>{i++;nx()},'pr')};
+    bs.forEach((b,k)=>b.onclick=()=>pick(k));
+    tm=setInterval(()=>{if(!document.body.contains(bar))return clearInterval(tm);left=QS.t-(Date.now()-t0)/1000;bar.style.width=Math.max(0,left/QS.t*100)+'%';if(left<=0)pick(-1)},100)})()}
+
+/* ---------- Yetishmagan buyruqni top ---------- */
+const MI=[
+['Loyihani GitHub’ga birinchi marta yuborish',['git init','git add .','git commit -m "start"','???','git push -u origin main'],'git remote add origin <url>',['git clone <url>','git pull origin','git fork']],
+['Yangi funksiya branch’da yoziladi va main’ga qo‘shiladi',['git switch -c login','git add .','git commit -m "login"','git switch main','???'],'git merge login',['git push login','git reset login','git clone login']],
+['Xato commitni jamoaga zarar bermay qaytarish',['git log --oneline','???','git push'],'git revert HEAD',['git reset --hard HEAD~1','git stash','git tag']],
+['Yarim ish qolib, shoshilinch bug chiqdi',['git stash','git switch -c hotfix','git add .','git commit -m "fix"','git switch main','git merge hotfix','???'],'git stash pop',['git stash drop all','git reset','git fetch']],
+['v1.0 relizini belgilash va GitHub’ga yuborish',['git tag v1.0','???'],'git push origin v1.0',['git add v1.0','git merge v1.0','git commit v1.0']],
+['Jamoa nima qilganini avval ko‘rib, keyin qo‘shish',['???','git log origin/main --oneline','git merge origin/main'],'git fetch',['git init','git clone','git stash']],
+['Begona repoga tuzatish yuborish',['GitHub’da Fork tugmasi','git clone <o‘z-fork-havolang>','git switch -c fix-typo','git commit -am "typo"','git push origin fix-typo','???'],'GitHub’da Pull Request och',['git merge upstream','git reset --hard','git stash']],
+['Parol fayli GitHub’ga chiqmasin',['echo ".env" >> .gitignore','git add .gitignore','???'],'git commit -m "gitignore qo‘shildi"',['git push --force','git reset --hard','git clone .env']]
+];
+function missing(el){let i=0;const L=shuf(MI);(function r(){if(i>=L.length){el.innerHTML='<p class="big">Hamma skriptlar to‘ldirildi!</p>';btn(el,'Qayta',()=>missing(el),'pr');return}
+  const m=L[i],opts=shuf([m[2]].concat(m[3]));
+  el.innerHTML='<p class="big">'+esc(m[0])+'</p><pre>'+m[1].map(x=>x==='???'?'<span style="color:var(--y)">???   ← shu yerda nima yetishmayapti?</span>':esc(x)).join('\n')+'</pre><div class="row" id="mo">'+opts.map(x=>'<button class="chip">'+esc(x)+'</button>').join('')+'</div><p class="mu" id="mf"></p>';
+  const cs=[...el.querySelectorAll('#mo .chip')];let dn=0;
+  cs.forEach(b=>b.onclick=()=>{if(dn)return;dn=1;const ok=b.textContent===m[2];if(ok){b.classList.add('on');once('mi'+m[0],10)}else{b.classList.add('no');cs.find(x=>x.textContent===m[2]).classList.add('on')}$('#mf').textContent=ok?'To‘g‘ri!':'Yo‘q. To‘g‘ri javob yashil rangda.';btn(el,'Keyingisi',()=>{i++;r()},'pr')})})()}
+
+/* ---------- Terminal missiyalari ---------- */
+const MS=[
+['Yangi papkani Git repoga aylantir.',/^git init$/,'Initialized empty Git repository in space-game/.git/','Boshlash buyrug‘i: git init'],
+['Git’ga ismingni tanishtir: user.name ni global qilib sozla (masalan, “Ali”).',/^git config --global user\.name .+$/,'','git config --global user.name "Ali"'],
+['Loyiha holatini tekshir.',/^git status$/,'On branch main\nUntracked files:\n  game.js\n  README.md','Holatni ko‘rsatuvchi buyruq: git status'],
+['Hamma fayllarni staging’ga (savatga) sol.',/^git add (\.|-a)$/,'','git add . (nuqtani unutma)'],
+['Birinchi commit qil, xabari ixtiyoriy.',/^git commit -m ".+"$/,'[main 3f9a1c2] Birinchi commit\n 2 files changed, 48 insertions(+)','git commit -m "xabar"  (xabar qo‘shtirnoq ichida)'],
+['“boss-level” nomli branch och va unga o‘t.',/^git (switch -c|checkout -b) boss-level$/,'Switched to a new branch \'boss-level\'','git switch -c boss-level'],
+['Branch’lar ro‘yxatini ko‘r: qaysida turibsan?',/^git branch$/,'  main\n* boss-level','Faqat: git branch'],
+['Tarixni bir qatorli ko‘rsat.',/^git log --oneline$/,'3f9a1c2 (HEAD -> boss-level, main) Birinchi commit','git log --oneline'],
+['main branchga qayt.',/^git (switch|checkout) main$/,'Switched to branch \'main\'','git switch main'],
+['boss-level branch’ini main’ga qo‘sh.',/^git merge boss-level$/,'Already up to date.','git merge boss-level'],
+['GitHub reposini ulang: nomi origin, manzil https://github.com/ali/space-game.git',/^git remote add origin \S+$/,'','git remote add origin <manzil>'],
+['main’ni GitHub’ga yubor.',/^git push( -u)? origin main$/,'Enumerating objects: 4, done.\nTo https://github.com/ali/space-game.git\n * [new branch]      main -> main','git push -u origin main']
+];
+function vTerm(){let i=0;$('#v').innerHTML='<div class="hero"><h1>Terminal Missiyalari</h1><p class="mu">Sen game-studiyada internsan va <code>space-game</code> loyihasini noldan GitHub’gacha yetkazishing kerak. 12 ta missiyani haqiqiy Git buyruqlari bilan bajar. Qiynalsang: <code>hint</code> (maslahat), <code>help</code> yoki <code>clear</code> yoz.</p></div><div class="trm"><div class="o" id="to"></div><div class="pl"><span>~/space-game $</span><input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal" placeholder="buyruq yoz va Enter bos"></div></div>';
+  const o=$('#to'),inp=$('#ti'),pr=(t,c)=>{const d=document.createElement('div');if(c)d.style.color=c;d.textContent=t;o.appendChild(d);o.scrollTop=o.scrollHeight};
+  const show=()=>{if(i>=MS.length){pr('Hamma missiya bajarildi! Sen haqiqiy Git ustasisan.','#f2cc60');once('tmall',30)}else pr('Missiya '+(i+1)+'/'+MS.length+': '+MS[i][0],'#58a6ff')};
+  show();inp.focus();
+  inp.onkeydown=e=>{if(e.key!=='Enter')return;const raw=inp.value.trim();inp.value='';if(!raw)return;pr('$ '+raw);const c=norm(raw);
+    if(c==='clear'){o.innerHTML='';show();return}
+    if(c==='help'){pr('Maxsus buyruqlar: hint (maslahat), clear (tozalash). Qolgani haqiqiy Git buyruqlari.','#8b949e');return}
+    if(i>=MS.length){pr('Missiyalar tugagan. Qayta o‘ynash uchun Terminal bo‘limini qayta och.','#8b949e');return}
+    if(c==='hint'){pr('Maslahat: '+MS[i][3],'#f2cc60');return}
+    if(MS[i][1].test(c)){if(MS[i][2])MS[i][2].split('\n').forEach(l=>pr(l));pr('Missiya bajarildi! +8 XP','#3fb950');once('tm'+i,8);i++;show()}
+    else pr('Bu buyruq hozirgi missiyaga mos kelmadi. Yozilishini tekshir yoki hint yoz.','#f85149')}}
+
+const TABS={dars:vDars,lug:vLug,quiz:vQuiz,arena:vArena,term:vTerm,sand:vSand};
+function tab(t){$$('.tb').forEach(b=>b.classList.toggle('on',b.dataset.t===t));TABS[t]()}
+$$('.tb').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+hud();tab('dars');
+</script>
+</body>
+</html>
